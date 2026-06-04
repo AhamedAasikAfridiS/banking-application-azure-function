@@ -1,0 +1,49 @@
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches:
+      - main
+      - deploy
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build frontend
+        run: npm run build:client
+
+      - name: Create deployment package
+        run: |
+          mkdir -p deployment
+          cp -r server deployment/
+          cp -r client/dist deployment/client/dist
+          cp package.json deployment/
+          cd deployment
+          npm ci --omit=dev
+          zip -r ../app.zip .
+          cd ..
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: app-banking-demo
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}
+          package: app.zip
+
+      - name: Deployment successful
+        run: echo "✅ Successfully deployed to Azure App Service"

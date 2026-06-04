@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "allow": [
+    "ApplicationInsights",
+    "Aspnetcore",
+    "BasicAuth",
+    "ClientCert",
+    "ConnectionStrings",
+    "DefaultAction",
+    "ManagedIdentityCredentials",
+    "AuthorizedSubnets",
+    "AzureServicesIPAddresses",
+    "AzureCloudShell",
+    "AzureFrontDoor",
+    "AzureLoadBalancer",
+    "AzurePortal",
+    "AzureTrafficManager",
+    "AzureEventGrid",
+    "BitBucket",
+    "Docker",
+    "Facebook",
+    "GitHub",
+    "Google",
+    "VisualStudio",
+    "ServiceFabricCluster",
+    "StorageAccess",
+    "AnySSL",
+    "AzureSQL"
+  ]
+}
